@@ -1,0 +1,226 @@
+<html>
+<head>
+  <title>Registration Form </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #3e68a7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 320px;
+      box-sizing: border-box;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    input:invalid {
+      border-color: red;
+    }
+    .error {
+      color: red;
+      font-size: 0.85em;
+      margin-top: 3px;
+      height: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .result {
+      background: #f4f4f4;
+      padding: 15px;
+      border-radius: 6px;
+      font-size: 0.95em;
+      margin-top: 10px;
+      text-align: left;
+    }
+    .result strong {
+      display: inline-block;
+      width: 110px;
+    }
+    #backBtn {
+      margin-top: 20px;
+      width: auto;
+      padding: 8px 20px;
+      background-color: #3e68a7;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      border: none;
+    }
+    #backBtn:hover {
+      background-color: #33558a;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="formContainer">
+    <h2>Register</h2>
+    <form id="registrationForm" novalidate>
+      <div class="form-group">
+        <label for="firstName">First Name *</label>
+        <input type="text" id="firstName" name="firstName" />
+        <div class="error" id="firstNameError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="lastName">Last Name *</label>
+        <input type="text" id="lastName" name="lastName" />
+        <div class="error" id="lastNameError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address *</label>
+        <input type="text" id="address" name="address" />
+        <div class="error" id="addressError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" />
+        <div class="error" id="emailError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="phoneNo">Phone No *</label>
+        <input type="tel" id="phoneNo" name="phoneNo" />
+        <div class="error" id="phoneNoError"></div>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password * (min 6 chars)</label>
+        <input type="password" id="password" name="password" />
+        <div class="error" id="passwordError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password *</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" />
+        <div class="error" id="confirmPasswordError"></div>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <div class="container" id="detailsContainer" style="display:none;">
+    <h2>Registration Details</h2>
+    <div id="details"></div>
+    <button id="backBtn">Back to Form</button>
+  </div>
+
+<script>
+  const form = document.getElementById('registrationForm');
+  const formContainer = document.getElementById('formContainer');
+  const detailsContainer = document.getElementById('detailsContainer');
+  const detailsDiv = document.getElementById('details');
+  const backBtn = document.getElementById('backBtn');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    // Clear errors
+    document.querySelectorAll('.error').forEach(el => el.textContent = '');
+
+    let hasError = false;
+
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phoneNo = document.getElementById('phoneNo').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+
+    function showError(id, message) {
+      document.getElementById(id).textContent = message;
+      hasError = true;
+    }
+
+    if (firstName === '') {
+      showError('firstNameError', 'Please fill the First Name *');
+    }
+    if (lastName === '') {
+      showError('lastNameError', 'Please fill the Last Name *');
+    }
+    if (address === '') {
+      showError('addressError', 'Please fill the Address *');
+    }
+    if (email === '') {
+      showError('emailError', 'Please fill the Email *');
+    } else if (!/^\S+@\S+\.\S+$/.test(email)) {
+      showError('emailError', 'Invalid email format');
+    }
+    if (phoneNo === '') {
+      showError('phoneNoError', 'Please fill the Phone No *');
+    } else if (!/^\+?[\d\s\-]{7,15}$/.test(phoneNo)) {
+      showError('phoneNoError', 'Invalid phone number');
+    }
+    if (password.length < 6) {
+      showError('passwordError', 'Password must be at least 6 characters');
+    }
+    if (confirmPassword !== password) {
+      showError('confirmPasswordError', 'Passwords do not match');
+    }
+
+    if (!hasError) {
+      // Show details and hide form
+      formContainer.style.display = 'none';
+      detailsContainer.style.display = 'block';
+
+      detailsDiv.innerHTML = `
+        <p><strong>First Name:</strong> ${firstName}</p>
+        <p><strong>Last Name:</strong> ${lastName}</p>
+        <p><strong>Address:</strong> ${address}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Phone No:</strong> ${phoneNo}</p>
+      `;
+
+      form.reset();
+    }
+  });
+
+  backBtn.addEventListener('click', () => {
+    detailsContainer.style.display = 'none';
+    formContainer.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
